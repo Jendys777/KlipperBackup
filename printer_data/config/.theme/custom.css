@@ -112,19 +112,6 @@
 }
 
 /* Crop the bottom 8px green H.264 alignment stripe on 1920x1080 WebRTC stream */
-.webcamImage,
-.webcamStream,
-[class*="webcam"] video {
-    overflow: hidden !important;
-}
-
 video {
-    transform: scale(1.018);
-    transform-origin: top center;
-}
-
-.v-responsive__content:has(video),
-.webcamContainer,
-.webcam-wrapper {
-    overflow: hidden !important;
+    clip-path: inset(0 0 1.5% 0);
 }
