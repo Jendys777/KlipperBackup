@@ -1,153 +1,203 @@
 /* ==========================================================================
-   Minimal Punchy Dark Theme for Mainsail (CR-10 V2)
-   + Hides the 8px green H.264 padding bar on 1920x1080 camera-streamer WebRTC
+   BOJLER.ORG — Custom Apple OLED Black & Copper Theme for Mainsail
+   Completely redesigned look inspired by https://bojler.org
+   + Crops the 8px green H.264 padding bar on 1920x1080 camera-streamer WebRTC
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
-    --ms-bg: #0b0e14;
-    --ms-bg-glow: radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.11), transparent 42%),
-                  radial-gradient(circle at 90% 10%, rgba(99, 102, 241, 0.10), transparent 38%);
-    --ms-surface: #131823;
-    --ms-surface-2: #19202e;
-    --ms-border: rgba(148, 163, 184, 0.11);
-    --ms-border-hover: rgba(56, 189, 248, 0.35);
-    --ms-accent: #38bdf8;
-    --ms-accent-2: #6366f1;
-    --ms-radius: 13px;
+    --bj-bg: #000000;
+    --bj-card: #0d0d0d;
+    --bj-card-elevated: #141416;
+    --bj-border: #262629;
+    --bj-border-strong: #38383a;
+    --bj-text: #f5f5f7;
+    --bj-muted: #86868b;
+    --bj-copper-light: #e5955c;
+    --bj-copper: #d97736;
+    --bj-copper-dark: #bf6326;
+    --bj-slate: #44546a;
+    --bj-radius: 18px;
 }
 
-/* Deep obsidian background with subtle ambient color glow */
+/* Global typography (Apple/Inter feel) */
+.v-application,
+.v-application .text-h1,
+.v-application .text-h2,
+.v-application .text-h3,
+.v-application .text-h4,
+.v-application .text-h5,
+.v-application .text-h6,
+.v-application .text-subtitle-1,
+.v-application .text-subtitle-2,
+.v-application .text-body-1,
+.v-application .text-body-2,
+.v-application .v-btn {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Pure OLED black canvas with subtle copper warmth */
 .theme--dark.v-application {
-    background-color: var(--ms-bg) !important;
-    background-image: var(--ms-bg-glow) !important;
+    background-color: var(--bj-bg) !important;
+    background-image:
+        radial-gradient(circle at 8% 0%, rgba(217, 119, 54, 0.14), transparent 36%),
+        radial-gradient(circle at 92% 4%, rgba(68, 84, 106, 0.18), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(191, 99, 38, 0.08), transparent 45%) !important;
     background-attachment: fixed !important;
+    color: var(--bj-text) !important;
 }
 
-/* Top bar with frosted glass + subtle bottom glow line */
+/* Floating glass top bar */
 .theme--dark.v-app-bar.v-toolbar.v-sheet {
-    background: rgba(11, 14, 20, 0.82) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(56, 189, 248, 0.18) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+    background: rgba(8, 8, 9, 0.78) !important;
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-bottom: 1px solid rgba(217, 119, 54, 0.25) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
 }
 
-/* Left navigation drawer */
+.theme--dark.v-app-bar .v-toolbar__title {
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--bj-text) !important;
+}
+
+/* Sleek minimalist sidebar */
 .theme--dark.v-navigation-drawer {
-    background: linear-gradient(180deg, #0f141e 0%, #0b0e14 100%) !important;
-    border-right: 1px solid var(--ms-border) !important;
+    background: linear-gradient(180deg, #09090b 0%, #000000 100%) !important;
+    border-right: 1px solid var(--bj-border) !important;
 }
 
 .theme--dark.v-navigation-drawer .v-list-item {
-    margin: 3px 8px;
-    border-radius: 9px;
-    transition: all 0.16s ease;
+    margin: 4px 10px;
+    border-radius: 12px;
+    min-height: 42px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .theme--dark.v-navigation-drawer .v-list-item:hover {
-    background-color: rgba(56, 189, 248, 0.1) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
 }
 
 .theme--dark.v-navigation-drawer .v-list-item--active {
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.12)) !important;
-    border: 1px solid rgba(56, 189, 248, 0.32) !important;
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.14);
+    background: linear-gradient(90deg, rgba(217, 119, 54, 0.28), rgba(191, 99, 38, 0.08)) !important;
+    border: 1px solid rgba(229, 149, 92, 0.45) !important;
+    box-shadow: 0 0 20px rgba(217, 119, 54, 0.16);
 }
 
-.theme--dark.v-navigation-drawer .v-list-item--active .v-icon,
+.theme--dark.v-navigation-drawer .v-list-item--active .v-icon {
+    color: var(--bj-copper-light) !important;
+}
+
 .theme--dark.v-navigation-drawer .v-list-item--active .v-list-item__title {
-    color: #e0f2fe !important;
+    color: #fff !important;
+    font-weight: 600 !important;
 }
 
-/* Dashboard cards */
+/* Apple-style bento cards */
 .theme--dark.v-card,
 .theme--dark.v-sheet.panel {
-    background: linear-gradient(180deg, rgba(22, 28, 40, 0.94) 0%, rgba(16, 20, 30, 0.96) 100%) !important;
-    border: 1px solid var(--ms-border) !important;
-    border-radius: var(--ms-radius) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: linear-gradient(180deg, rgba(18, 18, 20, 0.96) 0%, rgba(11, 11, 12, 0.98) 100%) !important;
+    border: 1px solid var(--bj-border) !important;
+    border-radius: var(--bj-radius) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+    overflow: hidden;
+    transition: border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .theme--dark.v-card:hover {
-    border-color: var(--ms-border-hover) !important;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(56, 189, 248, 0.08) !important;
+    border-color: rgba(229, 149, 92, 0.36) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(217, 119, 54, 0.08) !important;
 }
 
-/* Card headers with subtle gradient underline */
+/* Minimal card headers (clean uppercase micro-label style) */
 .theme--dark.v-card .v-toolbar {
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.07), rgba(99, 102, 241, 0.03), transparent) !important;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.1) !important;
+    background: linear-gradient(90deg, rgba(217, 119, 54, 0.09), rgba(68, 84, 106, 0.04), transparent) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
     box-shadow: none !important;
 }
 
 .theme--dark.v-card .v-toolbar__title {
+    font-size: 0.9rem !important;
     font-weight: 600 !important;
-    letter-spacing: 0.02em !important;
-    color: #f1f5f9 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    color: var(--bj-text) !important;
 }
 
-/* Crisp punchy buttons */
+.theme--dark.v-card .v-toolbar .v-icon {
+    color: var(--bj-copper-light) !important;
+}
+
+/* Pill-style Apple buttons */
 .v-btn:not(.v-btn--icon):not(.v-btn--fab) {
-    border-radius: 9px !important;
+    border-radius: 12px !important;
     text-transform: none !important;
-    letter-spacing: 0.015em !important;
+    letter-spacing: -0.005em !important;
     font-weight: 600 !important;
-    transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease !important;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.16s ease,
+                box-shadow 0.2s ease !important;
 }
 
 .v-btn:not(.v-btn--icon):not(.v-btn--fab):hover {
-    filter: brightness(1.12);
-    transform: translateY(-1px);
+    transform: translateY(-1px) scale(1.01);
+    filter: brightness(1.1);
 }
 
 .v-btn:not(.v-btn--icon):not(.v-btn--fab):active {
-    transform: translateY(0px);
+    transform: scale(0.97);
 }
 
-/* Primary action buttons get vibrant gradient */
-.v-btn.primary:not(.v-btn--outlined):not(.v-btn--text):not(.v-btn--plain) {
-    background: linear-gradient(135deg, var(--ms-accent) 0%, var(--ms-accent-2) 100%) !important;
-    color: #071019 !important;
-    box-shadow: 0 3px 12px rgba(56, 189, 248, 0.25) !important;
+/* Primary copper buttons */
+.v-btn.primary:not(.v-btn--outlined):not(.v-btn--text):not(.v-btn--plain),
+.theme--dark.v-btn.primary {
+    background: linear-gradient(135deg, var(--bj-copper-light) 0%, var(--bj-copper) 55%, var(--bj-copper-dark) 100%) !important;
+    color: #0b0b0c !important;
+    box-shadow: 0 4px 16px rgba(217, 119, 54, 0.32) !important;
 }
 
-/* Progress bars with sleek gradient */
+/* Progress bars — copper flame gradient */
 .v-progress-linear {
     border-radius: 999px !important;
     overflow: hidden;
-    background-color: rgba(148, 163, 184, 0.12) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 .v-progress-linear__determinate.primary {
-    background: linear-gradient(90deg, #38bdf8, #818cf8) !important;
+    background: linear-gradient(90deg, var(--bj-copper-dark), var(--bj-copper), var(--bj-copper-light)) !important;
 }
 
 /* Sliders */
 .v-slider__track-fill.primary {
-    background: linear-gradient(90deg, #38bdf8, #6366f1) !important;
+    background: linear-gradient(90deg, var(--bj-copper-dark), var(--bj-copper-light)) !important;
 }
 
 .v-slider__thumb.primary {
-    background-color: #e0f2fe !important;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.65) !important;
+    background-color: #fff !important;
+    box-shadow: 0 0 12px rgba(229, 149, 92, 0.75) !important;
 }
 
 /* Inputs & console */
 .theme--dark.v-text-field--solo > .v-input__control > .v-input__slot,
 .theme--dark.v-text-field--outlined fieldset {
-    border-color: var(--ms-border) !important;
-    border-radius: 9px !important;
+    border-color: var(--bj-border-strong) !important;
+    border-radius: 12px !important;
 }
 
 .theme--dark.v-text-field--outlined.v-input--is-focused fieldset {
-    border-color: var(--ms-accent) !important;
-    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    border-color: var(--bj-copper) !important;
+    box-shadow: 0 0 0 2px rgba(217, 119, 54, 0.22);
 }
 
 .consoleTable {
-    background-color: #0c1018 !important;
-    border-radius: 8px;
+    background-color: #060607 !important;
+    border-radius: 12px;
+    border: 1px solid var(--bj-border);
 }
 
 /* Tables & dividers */
@@ -156,48 +206,58 @@
 }
 
 .theme--dark.v-data-table > .v-data-table__wrapper > table > tbody > tr:hover:not(.v-data-table__expanded__content):not(.v-data-table__empty-wrapper) {
-    background: rgba(56, 189, 248, 0.06) !important;
+    background: rgba(217, 119, 54, 0.08) !important;
 }
 
 .theme--dark.v-divider {
-    border-color: var(--ms-border) !important;
+    border-color: var(--bj-border) !important;
 }
 
-/* Chips / badges */
+/* Chips / status badges */
 .v-chip {
-    border-radius: 8px !important;
-    font-weight: 500 !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
 }
 
-/* Dialogs & menus */
+/* Dialogs & dropdown menus */
 .v-dialog > .v-card,
 .v-menu__content > .v-list {
-    background-color: var(--ms-surface-2) !important;
-    border: 1px solid rgba(56, 189, 248, 0.2) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+    background-color: rgba(20, 20, 22, 0.96) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(229, 149, 92, 0.28) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7) !important;
 }
 
-/* Subtle punchy scrollbar */
+/* Thin copper scrollbar matching bojler.org */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--ms-bg);
+    background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(56, 189, 248, 0.28);
-    border-radius: 4px;
+    background: rgba(217, 119, 54, 0.4);
+    border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(56, 189, 248, 0.5);
+    background: rgba(229, 149, 92, 0.7);
+}
+
+/* Sidebar logo subtle rounded padding */
+.sidebar-logo img,
+.v-navigation-drawer img[src*="sidebar-logo"] {
+    object-fit: contain !important;
+    filter: drop-shadow(0 0 10px rgba(217, 119, 54, 0.25));
 }
 
 /* Crop the bottom 8px green H.264 alignment stripe on 1920x1080 WebRTC stream */
 video {
     clip-path: inset(0 0 1.5% 0);
+    border-radius: 10px;
 }
